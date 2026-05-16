@@ -8,3 +8,5 @@ inst/doc
 /Meta/
 .quarto
 docs
+.positai
+.RData
