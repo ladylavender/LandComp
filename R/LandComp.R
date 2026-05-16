@@ -169,7 +169,7 @@ LandComp <- function(x, aggregation_steps = c(0, 1, 1.5, 2:5), parallelrun = TRU
   # Settings related to future package
   system_name <- base::Sys.info()["sysname"]
   default_strategy_of_plan <- if(parallelrun) {
-    if(future::supportsMulticore()){
+    if(parallelly::supportsMulticore()){
       future::plan("future::multicore")
     }else{
       future::plan("future::multisession")
