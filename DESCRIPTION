@@ -32,4 +32,4 @@ LazyData: true
 VignetteBuilder: knitr
 URL: https://github.com/ladylavender/LandComp, https://ladylavender.github.io/LandComp/
 BugReports: https://github.com/ladylavender/LandComp/issues
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.2
