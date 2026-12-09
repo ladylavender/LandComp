@@ -166,16 +166,29 @@ LandComp <- function(x, aggregation_steps = c(0, 1, 1.5, 2:5), parallelrun = TRU
   if(!is.numeric(precision)) stop("Parameter 'precision' should be numeric.")
   if(any(is.na(precision))) stop("Unknown (NA) values provided to parameter 'precision'.")
   if(any(precision <= 0 | as.logical(precision %% 1) | !is.finite(precision))) stop(paste0("Parameter 'precision' requires positive integers. Inappropriate value (", precision, ") is detected."))
+
   # Settings related to future package
   system_name <- base::Sys.info()["sysname"]
+  default_options <- options()
+  default_strategy_of_plan <- future::plan()
+  options(future.globals.maxSize = Inf, future.rng.onMisuse = "ignore")
   if(parallelrun) {
-    default_strategy_of_plan <- future::plan("future::multisession")
+      if(parallelly::supportsMulticore()){
+        future::plan("future::multicore")
+      }else{
+        future::plan("future::multisession")
+      }
+    future::plan("future::multisession")
   } else {
-    default_strategy_of_plan <- future::plan("future::sequential")
+    future::plan("future::sequential")
   }
-  default_maxGlobalSize <- options(future.globals.maxSize = Inf, future.rng.onMisuse = "ignore")
+#  on.exit({
+#    future::plan(default_strategy_of_plan)
+#    options(default_options)
+#  }, add = TRUE)
+#  default_maxGlobalSize <- options(future.globals.maxSize = Inf, future.rng.onMisuse = "ignore")
   on.exit(expr = future::plan(default_strategy_of_plan), add = TRUE)
-  on.exit(expr = options(future.globals.maxSize = default_maxGlobalSize), add = TRUE)
+  on.exit(expr = options(default_options), add = TRUE)
   number_of_vertices <- unlist(future.apply::future_lapply(X = 1:length(geometry), future.seed = NULL, FUN = function(i){length(sf::st_cast(sf::st_boundary(geometry[i]), "POINT")[-1])}))
   if(all(number_of_vertices == 4)) {
     square = TRUE
