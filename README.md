@@ -1,5 +1,6 @@
 
 <!-- Readme document of LandComp R package -->
+
 <!-- badges: start -->
 
 [![R-CMD-check](https://github.com/ladylavender/LandComp/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ladylavender/LandComp/actions/workflows/R-CMD-check.yaml)
