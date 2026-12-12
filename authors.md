@@ -17,7 +17,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/ladylavender/LandComp/blob/v0.0.6/inst/CITATION)
+[`inst/CITATION`](https://github.com/ladylavender/LandComp/blob/master/inst/CITATION)
 
 Konrád KD, Bede-Fazekas Á, Bartha S, Somodi I (2023) Adapting a
 multiscale approach to assess the compositional diversity of landscapes.

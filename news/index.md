@@ -1,5 +1,7 @@
 # Changelog
 
+## LandComp (development version)
+
 ## LandComp 0.0.6
 
 CRAN release: 2026-12-09
