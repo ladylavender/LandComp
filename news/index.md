@@ -2,6 +2,8 @@
 
 ## LandComp 0.0.6
 
+CRAN release: 2026-12-09
+
 ## LandComp 0.0.5
 
 CRAN release: 2024-02-06
